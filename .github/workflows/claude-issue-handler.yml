@@ -1,0 +1,54 @@
+name: Claude Issue Handler
+
+# Trigger when issues are opened or when the "claude" label is added
+on:
+  issues:
+    types: [opened, labeled]
+
+jobs:
+  handle-issue:
+    # Only run if the issue has the "claude" label or was just opened
+    if: contains(github.event.issue.labels.*.name, 'claude') || github.event.action == 'opened'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      id-token: write
+
+    steps:
+      - name: Handle Issue with Claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          # Anthropic API key for authentication
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+
+          # Main prompt instructing Claude what to do with the issue
+          prompt: |
+            You are an AI assistant helping to implement GitHub issues.
+
+            Your task:
+            1. Read and understand the issue description thoroughly
+            2. Analyze the codebase to understand the current implementation
+            3. Implement the requested feature or fix the reported bug
+            4. Create appropriate tests if needed
+            5. Ensure code quality and follows existing patterns
+            6. Create a pull request with your changes
+
+            Important guidelines:
+            - Follow the existing code style and patterns in the project
+            - Add comments where necessary
+            - Update documentation if the changes affect user-facing features
+            - Run tests and linting before creating the PR
+            - Write a clear PR description explaining your changes
+
+            When creating the PR:
+            - Title it appropriately (e.g., "Fix: Issue #{{ github.event.issue.number }} - Brief description")
+            - Reference the issue number in the PR body using "Closes #{{ github.event.issue.number }}"
+            - Provide a summary of what was changed and why
+            - Include any testing steps if applicable
+
+          # Configure Claude's behavior and tool access
+          claude_args: |
+            --allowedTools "Read,Write,Edit,Glob,Grep,Bash(npm:*),Bash(git:*),Bash(gh:*)"
+            --model claude-sonnet-4-5-20250929

@@ -1,0 +1,84 @@
+name: Claude Task
+description: Create a task that Claude will automatically handle
+title: "[Claude Task]: "
+labels: ["claude"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Claude-Powered Issue
+        This issue will be automatically processed by Claude Code Action.
+        Claude will read your description, implement the changes, and create a pull request.
+
+  - type: dropdown
+    id: task-type
+    attributes:
+      label: Task Type
+      description: What type of task is this?
+      options:
+        - Feature Request
+        - Bug Fix
+        - Refactoring
+        - Documentation
+        - Test Coverage
+        - Performance Improvement
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clearly describe what you want Claude to implement or fix
+      placeholder: |
+        Be as specific as possible. Include:
+        - What needs to be done
+        - Why it's needed
+        - Any specific requirements or constraints
+        - Expected behavior
+        - Files or components that should be affected
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Any additional context, screenshots, or examples
+      placeholder: |
+        Examples:
+        - Code examples
+        - Screenshots
+        - Related issues or PRs
+        - Links to documentation
+        - Design mockups
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      description: How will we know when this is complete?
+      placeholder: |
+        - [ ] Feature X is implemented
+        - [ ] Tests pass
+        - [ ] Documentation is updated
+        - [ ] Code follows style guidelines
+
+  - type: checkboxes
+    id: requirements
+    attributes:
+      label: Requirements
+      description: Check all that apply
+      options:
+        - label: This requires new dependencies
+        - label: This requires database changes
+        - label: This requires API changes
+        - label: This requires documentation updates
+        - label: This requires tests
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        **Note:** Claude will automatically pick up this issue and create a pull request.
+        You can monitor the progress in the Actions tab.
