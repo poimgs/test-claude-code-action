@@ -58,6 +58,8 @@ If you have Claude Code installed locally:
 5. Value: Paste your Anthropic API key
 6. Click **Add secret**
 
+**Note**: The workflows use `${{ secrets.GITHUB_TOKEN }}` which is automatically provided by GitHub Actions. You don't need to create this secret manually.
+
 #### Step 3: Verify Workflow Files
 
 The following workflow files should be in your repository:
@@ -234,12 +236,14 @@ with:
 
 ### Authentication Errors
 
-**Problem**: "Authentication failed" in workflow logs
+**Problem**: "Authentication failed" or "Claude Code is not installed on this repository" in workflow logs
 
 **Solutions**:
 1. Verify your API key is correct and active
 2. Check that the secret name matches exactly: `ANTHROPIC_API_KEY`
 3. Ensure your API key has sufficient credits
+4. Make sure both `anthropic_api_key` and `github_token` are specified in the workflow
+5. If you see "Claude Code is not installed" error, this means you need to provide the `github_token` parameter (already configured in the workflows)
 
 ### Permission Errors
 

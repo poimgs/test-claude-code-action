@@ -23,6 +23,9 @@ jobs:
           # Anthropic API key for authentication
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
 
+          # GitHub token for API access (required)
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
           # Main prompt instructing Claude what to do with the issue
           prompt: |
             You are an AI assistant helping to implement GitHub issues.

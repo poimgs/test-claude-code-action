@@ -28,6 +28,9 @@ jobs:
           # Anthropic API key for authentication
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
 
+          # GitHub token for API access (required)
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
           # Main prompt for handling PR discussion comments
           prompt: |
             You are an AI assistant helping with pull request discussions.
